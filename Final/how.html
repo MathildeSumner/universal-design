@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Design Accessibly</title>
+    <link rel="stylesheet" href="universal-style.css">
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header>
+        <h1>Designing for Everyone</h1>
+        <p>Good designs should work for everyone</p>
+    </header>
+
+    <nav aria-label="Main navigation">
+        <ul>
+            <li><a href="universal-design.html">Home</a></li>
+            <li><a href="why.html">Why</a></li>
+            <li><a href="what.html">What</a></li>
+            <li><a href="how.html" aria-current="page">How</a></li>
+        </ul>
+    </nav>
+
+    <main id="main">
+        <section class="intro">
+            <h2>How to Design Accessibly</h2>
+            <p>
+                Accessibility should be considered throughout the design process rather than only being considered at the end. There are many simple techniques that designers and developers can use to make their websites more accessible
+            </p>
+        </section>
+
+        <div class="content-sections">
+            <section>
+                <h2>Use Semantic HTML</h2>
+                <p>
+                    Semantic HTML gives a website an understandable structure. Elements such as header, nav, main, and footer help assistive technologies understand how a website is organized. Headings should also follow a logical hierarchy so users can easily navigate the content
+                </p>
+
+                <p><strong>HTML Example:</strong></p>
+
+                <pre><code>&lt;header&gt;
+    &lt;h1&gt;Website Title&lt;/h1&gt;
+&lt;/header&gt;
+
+&lt;nav&gt;Navigation Links&lt;/nav&gt;
+
+&lt;main&gt;
+    &lt;h2&gt;Page Content&lt;/h2&gt;
+&lt;/main&gt;
+
+&lt;footer&gt;Footer Content&lt;/footer&gt;</code></pre>
+            </section>
+
+            <section>
+                <h2>Provide Alternative Text</h2>
+                <p>
+                    Alternative text describes images for people who cannot see them. Descriptions should be concise but provide enough information to communicate the purpose of the image. Decorative images should have an empty alt attribute so screen readers can skip them
+                </p>
+
+                <p><strong>Meaningful Image:</strong></p>
+
+                <pre><code>&lt;img src="dog.jpg" alt="A corgi sitting in the grass"&gt;</code></pre>
+
+                <p><strong>Decorative Image:</strong></p>
+
+                <pre><code>&lt;img src="decoration.png" alt=""&gt;</code></pre>
+            </section>
+
+            <section>
+                <h2>Consider Color and Contrast</h2>
+                <p>
+                    Text should have enough contrast against its background to be easily readable. The Web Content Accessibility Guidelines (WCAG) recommend a minimum contrast ratio of 4.5:1 for regular text and 3:1 for large text. Color should also never be the only way important information is communicated
+                </p>
+
+                <div class="contrast-examples">
+                    <div class="good-contrast">
+                        <strong>Good Contrast</strong>
+                        <p>Dark text on a light background</p>
+                    </div>
+
+                    <div class="poor-contrast">
+                        <strong>Poor Contrast Example</strong>
+                        <div class="contrast-demo" aria-hidden="true">
+                            Light text on a light background
+                        </div>
+                        <p>Example of insufficient contrast</p>
+                    </div>
+                </div>
+
+                <p>
+                    <a href="https://webaim.org/resources/contrastchecker/">Try the WebAIM Contrast Checker</a>
+                </p>
+            </section>
+
+            <section>
+                <h2>Support Keyboard Navigation</h2>
+                <p>
+                    Not everyone uses a mouse to navigate websites. Interactive elements should be accessible using a keyboard, and visible focus indicators should show users which element they are currently selecting. Skip navigation links also allow users to bypass repetitive content
+                </p>
+
+                <p><strong>Skip Navigation Example:</strong></p>
+
+                <pre><code>&lt;a href="#main"&gt;Skip to main content&lt;/a&gt;
+
+&lt;main id="main"&gt;
+    Page Content
+&lt;/main&gt;</code></pre>
+
+                <p><strong>CSS Focus Indicator Example:</strong></p>
+
+                <pre><code>a:focus-visible {
+    outline: 3px solid #30252A;
+    outline-offset: 4px;
+}</code></pre>
+            </section>
+
+            <section>
+                <h2>Design for Different Screen Sizes</h2>
+                <p>
+                    Responsive design allows websites to adapt to different devices and screen sizes. Using flexible layouts, relative units, and media queries can make websites easier to navigate without unnecessary horizontal scrolling
+                </p>
+
+                <p><strong>Responsive CSS Example:</strong></p>
+
+                <pre><code>.cards {
+    display: grid;
+    grid-template-columns: 1fr;
+}
+
+@media (min-width: 900px) {
+    .cards {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}</code></pre>
+            </section>
+
+            <section>
+                <h2>Test Your Website</h2>
+                <p>
+                    Accessibility testing is an important part of the design process. There are several tools that can help identify accessibility issues
+                </p>
+
+                <ul class="testing-tools">
+                    <li>
+                        <strong><a href="https://wave.webaim.org/">WAVE</a>:</strong>
+                        Identifies accessibility errors, contrast issues, and missing alternative text.
+                    </li>
+
+                    <li>
+                        <strong><a href="https://validator.w3.org/">W3C HTML Validator</a>:</strong>
+                        Checks for errors in HTML code.
+                    </li>
+
+                    <li>
+                        <strong>HTML5 Outliner:</strong>
+                        Helps review the heading structure of a website.
+                    </li>
+
+                    <li>
+                        <strong><a href="https://developer.chrome.com/docs/lighthouse/overview/">Lighthouse</a>:</strong>
+                        Evaluates website accessibility and other aspects of performance.
+                    </li>
+
+                    <li>
+                        <strong>Screen readers:</strong>
+                        Help designers understand how their websites are experienced by people using assistive technology.
+                    </li>
+                </ul>
+
+                <p>
+                    Automated tools are helpful, but manual testing is also necessary because not every accessibility issue can be detected automatically
+                </p>
+            </section>
+
+            <section class="sources">
+                <h2>Sources</h2>
+                <ul>
+                    <li>
+                        <a href="https://www.w3.org/WAI/tips/developing/">W3C: Tips for Developing Accessible Websites</a>
+                    </li>
+                    <li>
+                        <a href="https://www.w3.org/TR/WCAG22/">W3C: Web Content Accessibility Guidelines 2.2</a>
+                    </li>
+                    <li>
+                        <a href="https://wave.webaim.org/">WAVE Accessibility Evaluation Tool</a>
+                    </li>
+                </ul>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <p>Designing for Everyone | Universal Design Final</p>
+    </footer>
+</body>
+
+</html>
